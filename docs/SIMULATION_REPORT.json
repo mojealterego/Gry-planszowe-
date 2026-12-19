@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-12-19T15:25:04.725Z",
+  "seed": 20261218,
+  "runsPerGame": 12,
+  "maxActionsPerGame": 800,
+  "totals": { "games": 144, "finished": 131, "capped": 13, "invalidTransitions": 0, "actions": 26302 },
+  "games": [
+    {"id":"ludo","runs":12,"finished":6,"capped":6,"actions":9040,"maxActionsObserved":800,"averageActions":753.3},
+    {"id":"snakes","runs":12,"finished":12,"capped":0,"actions":1116,"maxActionsObserved":216,"averageActions":93},
+    {"id":"tic-tac-toe","runs":12,"finished":12,"capped":0,"actions":92,"maxActionsObserved":9,"averageActions":7.7},
+    {"id":"checkers","runs":12,"finished":12,"capped":0,"actions":738,"maxActionsObserved":146,"averageActions":61.5},
+    {"id":"backgammon","runs":12,"finished":12,"capped":0,"actions":3688,"maxActionsObserved":560,"averageActions":307.3},
+    {"id":"connect-four","runs":12,"finished":12,"capped":0,"actions":286,"maxActionsObserved":34,"averageActions":23.8},
+    {"id":"mancala","runs":12,"finished":12,"capped":0,"actions":547,"maxActionsObserved":66,"averageActions":45.6},
+    {"id":"dots-and-boxes","runs":12,"finished":12,"capped":0,"actions":288,"maxActionsObserved":24,"averageActions":24},
+    {"id":"chess","runs":12,"finished":5,"capped":7,"actions":7180,"maxActionsObserved":800,"averageActions":598.3},
+    {"id":"reversi","runs":12,"finished":12,"capped":0,"actions":719,"maxActionsObserved":60,"averageActions":59.9},
+    {"id":"dominoes","runs":12,"finished":12,"capped":0,"actions":322,"maxActionsObserved":35,"averageActions":26.8},
+    {"id":"memory","runs":12,"finished":12,"capped":0,"actions":2286,"maxActionsObserved":316,"averageActions":190.5}
+  ]
+}

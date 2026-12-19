@@ -1,0 +1,21 @@
+{
+  "benchmark":"BoardVerse engine createGame + initial legalMoves",
+  "runtime":"v22.16.0",
+  "platform":"linux-x64",
+  "note":"Node reference measurement, not an Android device performance certification.",
+  "memory":{"heapUsedMB":6.2,"rssMB":35.27},
+  "results":[
+    {"game":"ludo","samples":500,"p50_ms":0.0021,"p95_ms":0.0043,"p99_ms":0.0202},
+    {"game":"snakes","samples":500,"p50_ms":0.0017,"p95_ms":0.0033,"p99_ms":0.0261},
+    {"game":"tic-tac-toe","samples":500,"p50_ms":0.0032,"p95_ms":0.0048,"p99_ms":0.0638},
+    {"game":"checkers","samples":500,"p50_ms":0.0098,"p95_ms":0.025,"p99_ms":0.1458},
+    {"game":"backgammon","samples":500,"p50_ms":0.0025,"p95_ms":0.0037,"p99_ms":0.0452},
+    {"game":"connect-four","samples":500,"p50_ms":0.0029,"p95_ms":0.0066,"p99_ms":0.106},
+    {"game":"mancala","samples":500,"p50_ms":0.0051,"p95_ms":0.0056,"p99_ms":0.0962},
+    {"game":"dots-and-boxes","samples":500,"p50_ms":0.0109,"p95_ms":0.0382,"p99_ms":0.1744},
+    {"game":"chess","samples":500,"p50_ms":0.2418,"p95_ms":0.7128,"p99_ms":1.4933},
+    {"game":"reversi","samples":500,"p50_ms":0.0062,"p95_ms":0.0856,"p99_ms":0.2353},
+    {"game":"dominoes","samples":500,"p50_ms":0.0088,"p95_ms":0.0403,"p99_ms":0.1433},
+    {"game":"memory","samples":500,"p50_ms":0.0096,"p95_ms":0.0172,"p99_ms":0.1146}
+  ]
+}

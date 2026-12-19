@@ -1,93 +1,63 @@
 # BoardVerse MAX
 
-**BoardVerse MAX** is an Android-first board-game collection with an offline-first PWA shell. The product direction combines classic tabletop games, local multiplayer, CPU opponents, profiles, achievements and locally hosted tournaments in a premium dark cosmic visual identity.
+**BoardVerse MAX** — Android-first collection of twelve classic board games with a premium cosmic-tabletop visual direction.
 
-> Repository initialized from the existing BoardVerse MAX implementation package. This README distinguishes implemented offline capabilities from planned online services.
+## Repository status
 
-## Current product scope
+This repository is being populated from the previously validated BoardVerse MAX 1.2 source package. The package has been built and tested separately; the GitHub repository is **not yet a complete application checkout**. The first repository commit contains product documentation and configuration. This follow-up adds the initial portable code modules. The main game engine, presentation layer, styling and artwork still need to be imported and verified in a clean clone before this repository can be called runnable.
 
-### Games
+Do not treat the ZIP archive created in the development session as though it has already been committed here.
+
+## Product scope
+
+The target application includes:
 1. Ludo / Chińczyk
 2. Snakes and Ladders / Węże i drabiny
 3. Tic-tac-toe / Kółko i krzyżyk
 4. Checkers / Warcaby
 5. Backgammon / Tryktrak
 6. Connect Four / Cztery w rzędzie
-7. Mancala / Kalah
+7. Mancala
 8. Dots and Boxes / Kropki i kwadraty
 9. Chess / Szachy
 10. Reversi
-11. Domino
+11. Dominoes
 12. Memory
 
-### Implemented offline product capabilities
-- Local hot-seat games and CPU opponents.
-- Game-specific rule engines and legal-action validation.
+## Target features
+
+- Offline play and hot-seat local multiplayer.
+- Local CPU opponents using only legal engine actions.
 - Local profiles, player names, XP, achievements, match history and saved sessions.
-- Local knockout tournaments for 4 or 8 participants.
-- Responsive PWA shell, install metadata and service-worker caching.
-- Individual game cover artwork and a cosmic tabletop visual direction.
-- Optional procedural UI audio.
-- Automated engine, storage, tournament, audio and app smoke tests.
+- 4/8-player knockout tournaments.
+- Responsive PWA and native Android wrapper via Capacitor.
+- Individual game artwork, accessibility settings and optional original UI audio.
+- Online rooms, identity, cross-device sync, ELO, global tournaments and anti-cheat only after a separately deployed authoritative backend exists.
 
-### Explicitly not shipped as online services
-- Internet matchmaking and real-time multiplayer.
-- Cloud account authentication and cross-device synchronization.
-- Global rankings, public tournaments and social graph.
-- Server-authoritative anti-cheat and online persistence.
+## Architecture and quality rules
 
-The backend contract is a design boundary, not a deployed backend. Do not present planned online features as working.
+See:
+- [Roadmap](docs/ROADMAP.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Quality Strategy](docs/QUALITY_STRATEGY.md)
+- [Art Direction](docs/ART_DIRECTION.md)
+- [Backend Contract](docs/BACKEND_CONTRACT.md)
+- [Release Status](docs/RELEASE_STATUS.md)
 
-## Architecture
+Core game rules must be pure and deterministic at the application boundary. UI input is untrusted. Persisted state is versioned and validated. CPU decisions pass through the same legal-action validator as human moves. Online matches must be server-authoritative.
 
-- `src/game-engine.js`: pure game rules and state transitions.
-- `src/tournament.js`: local tournament domain logic.
-- `src/storage.js`: versioned local persistence and validation.
-- `src/audio.js`: optional procedural audio.
-- `src/app.js`: UI composition and interaction flow.
-- `src/styles.css`: responsive visual system.
-- `public/`: PWA manifest, service worker, icons and game artwork.
-- `tests/`: automated unit, integration and smoke coverage.
-- `docs/`: architecture, quality, art direction, backend boundary and release status.
+## Development
 
-## Local development
+The final application source, lockfile, build scripts and tests must be present in this repository before publishing development commands as verified. Until then use the attached validated source package only as a reference input, not as evidence that a clean checkout works.
 
-Requirements: Node.js 20.19+ or 22.12+.
+## Android release
 
-```bash
-npm test
-npm run build
-npm run dev
-```
+A production APK is not complete until the native project is generated, the APK is built, installed and tested on an emulator and a physical Android device. Keep signing keys outside the repository.
 
-The build is dependency-light and uses Node.js built-ins. The PWA should be served over HTTPS in production; localhost is suitable for development.
+## Distribution limit
 
-## Android packaging
+Every installation or distribution archive must be at most **100 MB**. Split larger distributions into independently verifiable pieces, each no larger than 100 MB.
 
-The project uses Capacitor as the native wrapper boundary. After installing dependencies:
+## Security boundary
 
-```bash
-npm install
-npm run android:add
-npm run android:debug
-```
-
-A native release requires Java 17, Android Studio/SDK and an actual device/emulator verification pass. An APK must not be declared complete until it has been built and installed successfully.
-
-## Quality gates
-
-- Every game action must be validated by its domain engine.
-- Persisted state must be schema-checked and recover safely from corrupt storage.
-- CPU decisions must never bypass legal-action validation.
-- Tournament advancement happens only after a completed match.
-- UI text derived from user input must be rendered as text, never injected as HTML.
-- Offline behavior must remain functional after the first successful load.
-- Performance figures must identify the hardware/runtime used; desktop measurements are not Android measurements.
-
-## Distribution constraint
-
-Every generated installation or distribution archive must be at most **100 MB**. Split larger distributions into independently verifiable parts, each no larger than 100 MB.
-
-## Status
-
-See [Release Status](docs/RELEASE_STATUS.md), [Roadmap](docs/ROADMAP.md), [Architecture](docs/ARCHITECTURE.md) and [Quality Strategy](docs/QUALITY_STRATEGY.md).
+No credentials, signing keys, tokens or secrets may be committed. Local storage is not encrypted. Client-side results are not authoritative for online competition or rewards. Randomness based on `Math.random()` is for casual play only, not wagering or prize-bearing play.

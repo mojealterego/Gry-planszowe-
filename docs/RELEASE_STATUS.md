@@ -1,18 +1,42 @@
-# Release Status
+# BoardVerse MAX — release status
 
-## Repository initialization
-This repository was created as an empty public GitHub repository on 2026-12-19. The initial commit establishes product scope, architecture, roadmap and quality gates.
+## Repository implementation status
 
-## Existing implementation evidence
-A separate BoardVerse MAX source archive was generated in the working environment. It contains the PWA application, 12 game engines, artwork, tournament module, persistence, tests and documentation. The archive is not automatically part of this repository; importing and validating it is a required next step.
+The GitHub repository began empty on 2026-12-19. Its first commit introduced the product README, architecture, phased roadmap, quality strategy and package metadata.
 
-## Not yet verified in this repository
-- Clean checkout install/test/build.
-- Android native project and APK.
-- Physical Android device testing.
-- Online backend, authentication and multiplayer.
-- Global ranking and social services.
-- Production 3D models, rigging and real-time VFX.
+The source package BoardVerse MAX 1.2 was produced and validated separately. It contains twelve board-game engines, responsive PWA UI, offline storage, local tournament logic, original artwork, scripts and tests. **That package is not the same thing as source already committed to this GitHub repository.**
 
-## Release decision
-**Not production-ready.** Do not publish this repository as a finished Android app until source import, CI, reproducible build, Android packaging, device tests and release hardening are complete.
+The next repository work is to import and validate the application source:
+- [ ] Main game engine and catalog.
+- [ ] UI application and all twelve board renderers.
+- [ ] Styles and responsive visual system.
+- [ ] PWA manifest, service worker, icons and game artwork.
+- [ ] Storage, tournament and audio modules with their tests.
+- [ ] Build, preview, simulation and Android scripts.
+- [ ] Reproducible lockfile and CI.
+
+## Existing package verification (separate development workspace)
+
+| Gate | Recorded result |
+|---|---:|
+| Node automated tests | 52/52 PASS |
+| PWA build | PASS |
+| Random-game simulation | 144 parties, 26,302 actions, 0 invalid state transitions |
+| Browser UI check | 12 game cards, phone/desktop viewport checks, local tournament progression |
+| Native APK | Not built |
+| Physical Android test | Not performed |
+| Online backend | Not implemented |
+
+The separate package's report files contain the full test boundary and limitations. Those numbers must be rerun from this repository after source import; they are not yet clean-checkout CI evidence.
+
+## Remaining release blockers
+
+1. Complete source and artwork import.
+2. Build and automated tests from a clean GitHub checkout.
+3. Android Capacitor project generation, debug APK build and device validation.
+4. Real Android memory, FPS/frame pacing, latency, thermal and battery measurements.
+5. Online backend, account/session lifecycle, authoritative move validation, reconnect/idempotency and abuse prevention.
+6. Final accessibility, security, migration, backup/restore and rollback review.
+7. Full AAA 3D runtime (models, rigging, authored animation/VFX and GPU budgets) is not part of the current 2D/WebP PWA artwork.
+
+**Release decision: NOT READY FOR PRODUCTION.** Never describe the GitHub repository, an unsigned debug build or an artwork mockup as a finished store-ready Android application.
