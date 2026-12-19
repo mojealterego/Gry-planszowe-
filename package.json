@@ -1,0 +1,24 @@
+{
+  "name": "boardverse-max",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Offline-first collection of classic board games for Android and web",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev-server.mjs",
+    "bench": "node scripts/bench-engine.mjs",
+    "simulate": "node scripts/simulate-games.mjs",
+    "android:add": "npx cap add android",
+    "android:debug": "node scripts/android-debug.mjs"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.0",
+    "@capacitor/core": "^7.4.0",
+    "@capacitor/android": "^7.4.0"
+  }
+}
