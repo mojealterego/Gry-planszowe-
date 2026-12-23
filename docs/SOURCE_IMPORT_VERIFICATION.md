@@ -7,6 +7,16 @@
 **Entries:** 75 files  
 **Uncompressed archive size:** 2,495,067 bytes
 
+## Additional verified files committed to GitHub main (2026-12-23)
+
+The repository now also contains the following files with blob hashes matching the validated source archive:
+- `public/icon.svg`: `4d1d47a1c8c25af684eb89331acce8da6ebd573f`
+- `public/manifest.webmanifest`: `ef6960d30c6df0dbeb1ce862e395ff9fae4f6f15`
+- `public/sw.js`: `b768d1d43389d05d233cb803a101d5f64d2161fb`
+- `package.json`: `495e5943a1ee7bb2f3ed30c815a76413a7483a71`
+
+This is a partial import only. The app entry point, primary engine, full stylesheet, critical tests, PNG icons and game artwork remain absent from the GitHub tree. Since the service worker cache list points to several of those absent paths, this commit set must not be interpreted as a runnable or offline-ready PWA.
+
 ## Reproducible checks performed on the extracted source package
 
 Environment: Node.js v22.16.0, npm 10.9.2, Linux x64.
