@@ -8,6 +8,16 @@ The BoardVerse MAX 1.2 source archive has now been independently revalidated on 
 
 **The validated archive is still not the same thing as source committed to this GitHub repository.** Point 1 remains open until the complete file set is imported and verified from a clean clone. A SHA-256-guarded importer and Polish instructions are available in `scripts/import-source-package.mjs` and `docs/IMPORT_GUIDE.md` (added in commit `a5a4825`). It runs the test/build/simulation/benchmark gates against the extracted package before changing the local worktree, preserves existing documentation and never commits or pushes automatically.
 
+## Partial import commits (2026-12-23)
+
+The following partial source-package files are now committed to `main`:
+- `package.json` — full source scripts and Capacitor 7.4.3 dependencies; blob SHA-1 `495e5943a1ee7bb2f3ed30c815a76413a7483a71`.
+- `public/icon.svg` — source-identical; blob SHA-1 `4d1d47a1c8c25af684eb89331acce8da6ebd573f`.
+- `public/manifest.webmanifest` — source-identical; blob SHA-1 `ef6960d30c6df0dbeb1ce862e395ff9fae4f6f15`.
+- `public/sw.js` — source-identical; blob SHA-1 `b768d1d43389d05d233cb803a101d5f64d2161fb`.
+
+These commits do **not** close the import gate. The primary UI, game engine, stylesheet, two critical test files, PNG icons and game artwork are still absent. The service worker's precache references resources that are not yet all present; therefore a working offline PWA has not been verified from the repository checkout.
+
 ## Import completion checklist
 
 - [ ] Main game engine and catalog.
