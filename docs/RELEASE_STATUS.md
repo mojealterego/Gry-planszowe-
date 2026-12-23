@@ -2,11 +2,14 @@
 
 ## Repository implementation status
 
-The GitHub repository began empty on 2026-12-19. Its first commit introduced the product README, architecture, phased roadmap, quality strategy and package metadata.
+The GitHub repository began empty on 2026-12-19. Its first commits introduced product documentation, roadmap, package metadata and initial portable helper modules.
 
-The source package BoardVerse MAX 1.2 was produced and validated separately. It contains twelve board-game engines, responsive PWA UI, offline storage, local tournament logic, original artwork, scripts and tests. **That package is not the same thing as source already committed to this GitHub repository.**
+The BoardVerse MAX 1.2 source archive has now been independently revalidated on 2026-12-23. Its SHA-256 is `8fefe4d1424ac0afcd136e8aaf29cd07301f2e5d92321aa472cc5a65ad779668`. It contains 75 files (2,495,067 uncompressed bytes): twelve game engines/catalog, responsive PWA UI, offline storage, local tournament logic, original artwork, scripts and tests. The archive passed ZIP integrity validation, 52/52 Node tests, and a PWA build.
 
-The next repository work is to import and validate the application source:
+**The validated archive is still not the same thing as source committed to this GitHub repository.** Point 1 remains open until the complete file set is imported and verified from a clean clone.
+
+## Import completion checklist
+
 - [ ] Main game engine and catalog.
 - [ ] UI application and all twelve board renderers.
 - [ ] Styles and responsive visual system.
@@ -14,20 +17,27 @@ The next repository work is to import and validate the application source:
 - [ ] Storage, tournament and audio modules with their tests.
 - [ ] Build, preview, simulation and Android scripts.
 - [ ] Reproducible lockfile and CI.
+- [ ] Hash comparison between committed files and the validated source archive.
+- [ ] Clean-clone verification.
 
-## Existing package verification (separate development workspace)
+See [Source Import Verification](SOURCE_IMPORT_VERIFICATION.md) for the exact archive checksum, test results, simulation boundary and reference benchmark.
 
-| Gate | Recorded result |
+## Revalidated source-package results (separate development workspace)
+
+| Gate | Result |
 |---|---:|
+| ZIP integrity | PASS |
 | Node automated tests | 52/52 PASS |
 | PWA build | PASS |
 | Random-game simulation | 144 parties, 26,302 actions, 0 invalid state transitions |
-| Browser UI check | 12 game cards, phone/desktop viewport checks, local tournament progression |
+| Simulated games finished | 131/144 |
+| Simulations capped at 800 actions | 13/144 (6 Ludo, 7 Chess) |
+| Engine benchmark | 500 samples per game |
 | Native APK | Not built |
 | Physical Android test | Not performed |
 | Online backend | Not implemented |
 
-The separate package's report files contain the full test boundary and limitations. Those numbers must be rerun from this repository after source import; they are not yet clean-checkout CI evidence.
+These results are for the extracted archive and are not yet clean-checkout CI evidence.
 
 ## Remaining release blockers
 

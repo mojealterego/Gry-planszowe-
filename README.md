@@ -4,9 +4,9 @@
 
 ## Repository status
 
-This repository is being populated from the previously validated BoardVerse MAX 1.2 source package. The package has been built and tested separately; the GitHub repository is **not yet a complete application checkout**. The first repository commit contains product documentation and configuration. This follow-up adds the initial portable code modules. The main game engine, presentation layer, styling and artwork still need to be imported and verified in a clean clone before this repository can be called runnable.
+The validated BoardVerse MAX 1.2 source archive has passed a fresh extraction check, 52/52 automated tests, a PWA build and a bounded 144-game simulation. Its SHA-256, exact measurements and remaining limitations are recorded in [Source Import Verification](docs/SOURCE_IMPORT_VERIFICATION.md).
 
-Do not treat the ZIP archive created in the development session as though it has already been committed here.
+**Important:** these checks were performed on the extracted source archive, not on a clean checkout of this GitHub repository. The complete app source, primary game engine, style system and public artwork have not yet been imported in full. Do not treat the ZIP as though all of its contents have already been committed to `main`.
 
 ## Product scope
 
@@ -43,12 +43,13 @@ See:
 - [Art Direction](docs/ART_DIRECTION.md)
 - [Backend Contract](docs/BACKEND_CONTRACT.md)
 - [Release Status](docs/RELEASE_STATUS.md)
+- [Source Import Verification](docs/SOURCE_IMPORT_VERIFICATION.md)
 
 Core game rules must be pure and deterministic at the application boundary. UI input is untrusted. Persisted state is versioned and validated. CPU decisions pass through the same legal-action validator as human moves. Online matches must be server-authoritative.
 
 ## Development
 
-The final application source, lockfile, build scripts and tests must be present in this repository before publishing development commands as verified. Until then use the attached validated source package only as a reference input, not as evidence that a clean checkout works.
+The final application source, lockfile, build scripts and tests must be present in this repository before publishing development commands as verified. Until then the validated source archive is an import input, not evidence that a clean checkout works.
 
 ## Android release
 
@@ -60,4 +61,4 @@ Every installation or distribution archive must be at most **100 MB**. Split lar
 
 ## Security boundary
 
-No credentials, signing keys, tokens or secrets may be committed. Local storage is not encrypted. Client-side results are not authoritative for online competition or rewards. Randomness based on `Math.random()` is for casual play only, not wagering or prize-bearing play.
+No credentials, signing keys, tokens or secrets may be committed. Local storage is not encrypted. Client-side results are not authoritative for online competition or rewards. Randomness based on `Math.random()` is for casual play only, not for wagering or prize-bearing play.
