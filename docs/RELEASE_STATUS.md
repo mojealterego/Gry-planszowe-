@@ -6,7 +6,7 @@ The GitHub repository began empty on 2026-12-19. Its first commits introduced pr
 
 The BoardVerse MAX 1.2 source archive has now been independently revalidated on 2026-12-23. Its SHA-256 is `8fefe4d1424ac0afcd136e8aaf29cd07301f2e5d92321aa472cc5a65ad779668`. It contains 75 files (2,495,067 uncompressed bytes): twelve game engines/catalog, responsive PWA UI, offline storage, local tournament logic, original artwork, scripts and tests. The archive passed ZIP integrity validation, 52/52 Node tests, and a PWA build.
 
-**The validated archive is still not the same thing as source committed to this GitHub repository.** Point 1 remains open until the complete file set is imported and verified from a clean clone.
+**The validated archive is still not the same thing as source committed to this GitHub repository.** Point 1 remains open until the complete file set is imported and verified from a clean clone. A SHA-256-guarded importer and Polish instructions are available in `scripts/import-source-package.mjs` and `docs/IMPORT_GUIDE.md` (added in commit `a5a4825`). It runs the test/build/simulation/benchmark gates against the extracted package before changing the local worktree, preserves existing documentation and never commits or pushes automatically.
 
 ## Import completion checklist
 

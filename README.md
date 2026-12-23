@@ -8,6 +8,8 @@ The validated BoardVerse MAX 1.2 source archive has passed a fresh extraction ch
 
 **Important:** these checks were performed on the extracted source archive, not on a clean checkout of this GitHub repository. The complete app source, primary game engine, style system and public artwork have not yet been imported in full. Do not treat the ZIP as though all of its contents have already been committed to `main`.
 
+A SHA-256-guarded local importer is now committed at [`scripts/import-source-package.mjs`](scripts/import-source-package.mjs), with Polish instructions in [`docs/IMPORT_GUIDE.md`](docs/IMPORT_GUIDE.md). Run it from a clean local clone on `main`; the script validates tests/build/simulation/benchmark before copying the application files. The importer does not commit or push.
+
 ## Product scope
 
 The target application includes:
